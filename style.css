@@ -1,0 +1,240 @@
+*{
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    background-color: #94d2bd;
+    color: #fff;
+    background-image: url('https://media4.giphy.com/media/mTEBPZEE391Fsmiavx/giphy.gif');
+    background-size: 100% 500%;
+    background-repeat: no-repeat;
+}
+
+header{
+    backdrop-filter: blur(30px);
+}
+
+main{
+    backdrop-filter: blur(30px);
+}
+
+header nav{
+    background-color: #0a9396;
+    padding: 20px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    z-index: 1;
+    gap: 100px;
+}
+
+header nav h1{
+    font-size: clamp(20px, 5vw, 26px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+header nav form{
+    display: flex;
+    justify-content: center;
+    flex: 1 1 auto;
+    min-width: 250px;
+}
+
+form input[type="text"]{
+    flex-grow: 1;
+    margin-right: 10px;
+    font-size: clamp(14px, 3vw, 28px);
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    width: 200px;
+}
+
+form button[type="submit"]{
+    background-color: darkcyan;
+    color: #fff;
+    cursor: pointer;
+    border: none;
+    font-size: clamp(18px, 3vw, 28px);
+    padding: 10px;
+    border-radius: 5px;
+    width: 400px;
+}
+
+.recipe-container{
+    width: 90%;
+    margin: 10px auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    place-items: center;
+}
+
+.recipe{
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    color: #111;
+    border-radius: 6px;
+    box-shadow: 0 5px 10px rgba(78,73,73,0.1), -5px -5px 10px rgba(34,34,34,0.5);
+    cursor: pointer;
+    width: 100%;
+    max-width: 350px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.recipe:hover{
+    transform: scale(1.02);
+}
+
+.recipe img{
+    height: 250px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.recipe h3{
+    font-size: clamp(18px, 4vw, 24px);
+    margin-block: 3px;
+    padding: 10px;
+}
+
+.recipe p{
+    font-size: clamp(14px, 2vw, 24px);
+    color: #16e0d6a6;
+    margin: 5px;
+}
+
+.recipe button{
+    font-size: clamp(16px, 3vw, 20px);
+    font-weight: 600;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    background-color: darkcyan;
+    margin: 18px auto;
+    color: #fff;
+}
+
+form button[type='submit']:hover, .recipe button:hover{
+    background-color: rgb(13, 127, 127);
+}
+
+.recipe-details{
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #d73434;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 600px;
+    height: auto;
+    max-height: 80vh;
+    font-size: clamp(16px, 2vw, 20px);
+    transition: all 0.5s ease-in-out;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.recipe-details-content{
+    padding: clamp(15px, 5vw, 30px);
+}
+
+.recipeName{
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: underline;
+}
+
+.ingredientList li{
+    margin-top: 10px;
+    margin-left: 20px;
+}
+
+.instructions p{
+    line-height: 30px;
+    white-space: pre-line;
+}
+
+.recipe-close-btn {
+    border: none;
+    font-size: 18px;
+    padding: 10px;
+    border-radius: 4px;
+    background-color: darkorchid;
+    height: 30px;
+    width: 30px;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+body::-webkit-scrollbar{
+    width: 10px;
+}
+
+body::-webkit-scrollbar-thumb{
+    background-color: aqua;
+    border-radius: 17px;
+}
+
+body::-webkit-scrollbar-track{
+    background: #4a4a4a;
+}
+
+@media screen and (max-width: 768px){
+    .recipe-container{
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+    }
+
+    .recipe-details{
+        width: 95%;
+        max-height: 90vh;
+    }
+}
+
+@media screen and (max-width: 600px){
+    header nav {
+        flex-direction: column;
+    }
+
+    header nav form{
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .recipe-container{
+        grid-template-columns: 1fr;
+        width: 95%;
+    }
+
+    .recipe-details{
+        width: 95%;
+        max-height: 85vh;
+    }
+}
+
+@media screen and (max-width: 400px){
+    .recipe-container{
+        padding: 10px;
+    }
+
+    .recipe-details-content{
+        padding: 15px;
+    }
+}
